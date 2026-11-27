@@ -1,0 +1,4 @@
+﻿# Grandmaster Chess — third-party notices
+Stockfish engine: Stockfish team, GNU GPL v3, distributed as Stockfish.js v19.0.1 by Nathan Rugg. Upstream source/build project: https://github.com/nmrugg/stockfish.js and https://github.com/official-stockfish/Stockfish (tag sf_19). This distribution includes the full single-threaded browser build and corresponding network. The full GPL text is adjacent.
+
+Chess rules: chess.js 1.4.0 by Jeff Hlywa and contributors, BSD 2-Clause. License text is adjacent.
