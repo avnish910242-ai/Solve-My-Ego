@@ -2,10 +2,21 @@ const installButton = document.querySelector('#install-button');
 let installPrompt = null;
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(error => {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./service-worker.js', {
+        updateViaCache: 'none'
+      });
+      if (navigator.onLine) {
+        try {
+          await registration.update();
+        } catch (error) {
+          console.error('Solve My Ego could not check for an app update:', error);
+        }
+      }
+    } catch (error) {
       console.error('Solve My Ego offline support could not start:', error);
-    });
+    }
   });
 }
 

@@ -4,3 +4,5 @@ Local offline chess game using Stockfish 19 full single-threaded WASM and chess.
 Licenses: Stockfish 19 / Stockfish.js is GPLv3 (LICENSES/Stockfish-GPL-3.0.txt). chess.js is BSD-2-Clause (LICENSES/chess.js-BSD-2-Clause.txt). Original interface is MIT (LICENSES/PROJECT-MIT.txt).
 
 Chrome PWA: serve the app from HTTPS or localhost (the included launcher uses localhost), open it in Chrome, then choose **Install app** in the header or **Install page as app** from Chrome's menu. The app shell and chess scripts are cached for offline use. Stockfish's large WASM engine is cached only when the engine is first loaded; let that download finish once while online before expecting offline computer play.
+
+PWA updates: the service worker checks for a new version when the app opens online and refreshes the cached app shell without reinstalling. If the app was already open during a deployment, reconnect and reload or close and reopen it once to display the updated interface.

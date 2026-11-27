@@ -1,4 +1,4 @@
-const VERSION = 'solve-my-ego-v6';
+const VERSION = 'solve-my-ego-v7';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = 'solve-my-ego-runtime';
 const APP_FILES = [
