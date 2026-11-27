@@ -247,7 +247,11 @@ main {
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 @media (max-width: 580px) {
-  .game { --mobile-action-gap: clamp(12px, calc(20dvh - 84px), 56px); }
+  .game {
+    --mobile-action-gap: clamp(12px, calc(20dvh - 84px), 56px);
+    flex: 0 0 auto;
+    margin-block: auto;
+  }
   .topbar {
     height: calc(62px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
