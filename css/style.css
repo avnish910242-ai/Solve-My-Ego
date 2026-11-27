@@ -11,7 +11,12 @@
 
 body {
   min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
   background: #fff;
   color: var(--ink);
   font: 16px "Segoe UI", Arial, sans-serif;
@@ -28,14 +33,14 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 110px;
+  height: clamp(76px, 9vh, 94px);
   padding: 0 clamp(18px, 5vw, 48px);
   background: #090909;
   box-shadow: 0 2px 6px #0002;
 }
 
 .brand { display: flex; align-items: center; min-width: 0; }
-.brand img { display: block; width: min(60vw, 490px); height: auto; max-height: 88px; }
+.brand img { display: block; width: min(56vw, 460px); height: auto; max-height: 72px; }
 .topbar-actions { display: flex; align-items: center; gap: 18px; }
 .icon-button {
   display: grid;
@@ -66,28 +71,44 @@ button { cursor: pointer; }
 }
 .install-button:hover { background: #322315; }
 
-main { flex: 1; width: min(100%, 790px); margin: 0 auto; padding: 12px 24px 24px; }
-.game { width: min(100%, 730px); margin: 0 auto; }
+main {
+  display: flex;
+  flex: 1;
+  width: min(100%, 740px);
+  margin: 0 auto;
+  padding: 10px 24px 18px;
+}
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: min(100%, 678px);
+  margin: 0 auto;
+}
 .player-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 74px;
-  padding-left: 28px;
+  min-height: 64px;
 }
-.player { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.player { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .player-right { justify-content: flex-end; text-align: right; }
 .player b { overflow: hidden; color: #301c12; font-size: clamp(18px, 3.2vw, 26px); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.piece-icon { flex: 0 0 auto; font-size: 38px; line-height: 1; }
+.piece-icon { flex: 0 0 auto; font-size: 34px; line-height: 1; }
 .piece-icon.black { color: var(--brown); text-shadow: 0 2px 1px #21150f; }
 .piece-icon.white { color: #fff; text-shadow: 0 1px 2px #21150f, 1px 0 #21150f, -1px 0 #21150f, 0 -1px #21150f; }
 
-.board-wrap { position: relative; padding: 0 0 24px 28px; }
+.board-wrap {
+  position: relative;
+  width: min(100%, calc(100dvh - 280px));
+  margin: 0 auto;
+  padding: 0 0 22px;
+}
 #ranks {
   position: absolute;
   top: 0;
-  bottom: 24px;
-  left: 0;
+  bottom: 22px;
+  left: -23px;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -100,7 +121,7 @@ main { flex: 1; width: min(100%, 790px); margin: 0 auto; padding: 12px 24px 24px
   position: absolute;
   right: 0;
   bottom: 0;
-  left: 28px;
+  left: 0;
   display: flex;
   justify-content: space-around;
   color: #171717;
@@ -133,8 +154,8 @@ main { flex: 1; width: min(100%, 790px); margin: 0 auto; padding: 12px 24px 24px
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 112px;
-  margin-top: 12px;
+  min-height: 74px;
+  margin-top: 14px;
 }
 .actions label { color: #38281d; font-size: 13px; }
 .actions select, .action-button {
@@ -147,19 +168,19 @@ main { flex: 1; width: min(100%, 790px); margin: 0 auto; padding: 12px 24px 24px
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  width: min(340px, 80vw);
-  min-height: 80px;
-  border: 3px solid var(--gold);
+  gap: 9px;
+  width: min(220px, 72vw);
+  min-height: 50px;
+  border: 2px solid var(--gold);
   border-radius: 48px;
   background: linear-gradient(#151515, #080808);
   box-shadow: 0 4px 8px #0003, inset 0 1px #ffffff22;
   color: #fff;
-  font-size: clamp(24px, 4vw, 32px);
+  font-size: clamp(18px, 2.5vw, 21px);
   font-weight: 700;
 }
 .restart-button:hover { background: #21180f; }
-.restart-button svg { width: 34px; height: 34px; fill: none; stroke: var(--gold-light); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8; }
+.restart-button svg { width: 24px; height: 24px; fill: none; stroke: var(--gold-light); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8; }
 
 .sidebar-backdrop {
   position: fixed;
@@ -226,26 +247,77 @@ main { flex: 1; width: min(100%, 790px); margin: 0 auto; padding: 12px 24px 24px
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 @media (max-width: 580px) {
-  .topbar { height: 76px; padding: 0 13px; }
+  .game { --mobile-action-gap: clamp(12px, calc(20dvh - 84px), 56px); }
+  .topbar {
+    height: calc(62px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
+  }
   .brand { flex: 1; min-width: 0; }
-  .brand img { width: min(58vw, 370px); max-width: 100%; max-height: 61px; }
-  .topbar-actions { gap: 5px; }
-  .icon-button { width: 42px; height: 46px; }
+  .brand img { width: min(53vw, 260px); max-width: 100%; max-height: 42px; }
+  .topbar-actions { flex: 0 0 auto; gap: 3px; }
+  .icon-button { width: 44px; height: 44px; padding: 7px; }
   .sound-toggle svg { width: 24px; height: 24px; }
-  .menu-button span { width: 31px; height: 3px; }
-  .install-button { padding: 8px 10px; font-size: 12px; }
-  main { padding: 7px 12px 18px; }
-  .player-row { min-height: 60px; padding-left: 22px; }
-  .player { gap: 7px; }
-  .piece-icon { font-size: 30px; }
-  .board-wrap { padding: 0 0 20px 22px; }
-  #ranks { bottom: 20px; width: 20px; font-size: 15px; }
-  #files { left: 22px; font-size: 15px; }
+  .menu-button { gap: 5px; }
+  .menu-button span { width: 29px; height: 3px; }
+  .install-button { padding: 7px 9px; font-size: 12px; }
+  main {
+    padding: 4px max(22px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px));
+  }
+  .player-row { min-height: 48px; }
+  .player { gap: 6px; }
+  .player b { font-size: clamp(15px, 4.2vw, 18px); }
+  .piece-icon { font-size: 28px; }
+  .board-wrap { width: min(100%, calc(100dvh - 208px - var(--mobile-action-gap) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); padding-bottom: 20px; }
+  #ranks { left: -21px; bottom: 20px; width: 18px; font-size: 14px; }
+  #files { font-size: 14px; }
   #board { border-radius: 8px; }
   .ring { border-width: 3px; }
-  .actions { min-height: 94px; margin-top: 4px; }
-  .restart-button { min-height: 68px; border-width: 2px; }
-  .restart-button svg { width: 29px; height: 29px; }
+  .actions {
+    flex-wrap: wrap;
+    min-height: calc(66px + env(safe-area-inset-bottom, 0px));
+    margin-top: var(--mobile-action-gap);
+    padding: 8px 0 env(safe-area-inset-bottom, 0px);
+  }
+  .restart-button { width: min(190px, 72vw); min-height: 48px; font-size: 18px; }
+  .restart-button svg { width: 22px; height: 22px; }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .topbar {
+    height: calc(50px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .brand img { width: min(34vw, 240px); max-height: 34px; }
+  main { padding: 3px max(34px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(34px, env(safe-area-inset-left, 0px)); }
+  .game {
+    --landscape-board-size: min(calc(100dvh - 128px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), calc(100vw - 214px));
+    display: grid;
+    grid-template-columns: minmax(0, var(--landscape-board-size)) minmax(130px, 1fr);
+    grid-template-rows: 40px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .player-row { grid-column: 1 / -1; min-height: 40px; }
+  .piece-icon { font-size: 25px; }
+  .board-wrap { grid-column: 1; grid-row: 2; align-self: center; width: min(100%, var(--landscape-board-size)); padding-bottom: 18px; }
+  #ranks { left: -18px; bottom: 18px; width: 16px; font-size: 12px; }
+  #files { font-size: 12px; }
+  .actions {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+  }
+  .actions label { font-size: 12px; }
+  .restart-button { width: min(220px, 100%); min-height: 48px; margin-top: 8px; font-size: 18px; }
+}
+
+@media (min-width: 581px) {
+  .actions { margin-top: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
