@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Solve My Ego</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7c96a"/><stop offset="1" stop-color="#bd7620"/></linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9d4cc"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#090909"/>
+  <circle cx="256" cy="266" r="205" fill="none" stroke="url(#gold)" stroke-width="13"/>
+  <path d="m193 156 29-48 38 39 36-55 37 55 42-38 17 61-52-13-31 23-49-3-31 13z" fill="url(#gold)" stroke="#21150b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M170 386c-14-19-22-47-22-79 0-58 24-99 59-132l45-30 52 12 43 39 18 37 47 33-5 27-66 4-31-30-4 69 53 33 15 36z" fill="url(#ivory)" stroke="#17110c" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M231 206c23 10 39 26 49 48l-27 30-39-11-24-38z" fill="#17110c"/>
+  <circle cx="322" cy="232" r="11" fill="#17110c"/>
+  <path d="M167 380h221l34 42H132zM112 430h330v32H112z" fill="url(#gold)" stroke="#21150b" stroke-width="12" stroke-linejoin="round"/>
+</svg>

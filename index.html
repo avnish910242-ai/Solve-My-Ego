@@ -3,30 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Solve My Ego — a focused chess game against Stockfish or a friend.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
   <title>Solve My Ego</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/app.mjs"></script>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/app.mjs"></script>
 </head>
 <body>
-  <header><a href="./" aria-label="Solve My Ego home">Solve My Ego</a></header>
-  <main>
-    <nav class="modes" aria-label="Game mode">
-      <button class="active" data-mode="human">Player vs Computer</button>
-      <button data-mode="two">Two Player</button>
-      <button data-mode="arena">Computer vs Computer</button>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Solve My Ego home"><img src="./logo.svg" alt="Solve My Ego"></a>
+    <div class="topbar-actions">
+      <button id="install-button" class="install-button hidden" type="button">Install app</button>
+      <button id="sound-toggle" class="icon-button sound-toggle" type="button" aria-pressed="true" aria-label="Turn sound off" title="Sound on">
+        <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2.1a7 7 0 0 1 0 13.8V21a9 9 0 0 0 0-18z"/></svg>
+        <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7 2.7-1.4 1.4-2.7-2.7-2.7 2.7-1.4-1.4 2.7-2.7-2.7-2.7 1.4-1.4 2.7 2.7 2.7-2.7 1.4 1.4-2.7 2.7z"/></svg>
+      </button>
+      <button id="menu-button" class="icon-button menu-button" type="button" aria-label="Open game modes" aria-expanded="false" aria-controls="mode-sidebar">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close game modes"></button>
+  <aside id="mode-sidebar" class="mode-sidebar" aria-hidden="true" aria-label="Game modes">
+    <div class="sidebar-heading"><h2>Game modes</h2><button id="close-sidebar" class="close-button" type="button" aria-label="Close game modes">×</button></div>
+    <nav class="modes" aria-label="Choose a game mode">
+      <button class="mode-button active" data-mode="human" aria-pressed="true"><span class="mode-icon">♚</span><span>Player vs Computer</span></button>
+      <button class="mode-button" data-mode="two" aria-pressed="false"><span class="mode-icon two-icon">♟♟</span><span>Two Player</span></button>
+      <button class="mode-button" data-mode="arena" aria-pressed="false"><span class="mode-icon">▣</span><span>Computer vs Computer</span></button>
     </nav>
+  </aside>
+
+  <main>
     <section class="game" aria-label="Chess game">
-      <div class="player-row"><div class="player"><span class="piece-icon black">♚</span><b id="top">Computer</b></div><div class="player"><span class="piece-icon black">♚</span><b id="top2">Computer</b></div></div>
-      <div class="board-wrap"><div id="ranks" aria-hidden="true"></div><div id="board" role="grid" aria-label="Chess board"></div><div id="files" aria-hidden="true"></div></div>
-      <div class="player-row bottom-row"><div class="player"><span class="piece-icon white">♔</span><b id="bottom">You</b></div><div class="player"><span class="piece-icon white">♔</span><b id="bottom2">You</b></div></div>
-      <div class="actions"><label id="arena-control" class="hidden">Seconds per move <select id="time"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label><button id="start" class="hidden">Start</button><button id="pause" class="hidden">Pause</button><button id="new">Restart</button></div>
+      <div class="player-row">
+        <div class="player"><span class="piece-icon black" aria-hidden="true">♚</span><b id="top">Computer</b></div>
+        <div class="player player-right"><b id="top2">You</b><span class="piece-icon white" aria-hidden="true">♔</span></div>
+      </div>
+      <div class="board-wrap">
+        <div id="ranks" aria-hidden="true"></div>
+        <div id="board" role="grid" aria-label="Chess board"></div>
+        <div id="files" aria-hidden="true"></div>
+      </div>
+      <div class="actions">
+        <label id="arena-control" class="hidden">Seconds per move
+          <select id="time"><option>1</option><option selected>3</option><option>5</option><option>10</option></select>
+        </label>
+        <button id="start" class="action-button hidden" type="button">Start</button>
+        <button id="pause" class="action-button hidden" type="button">Pause</button>
+        <button id="new" class="restart-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 1-2.34-5.66L20 8.67"/></svg>
+          <span>Restart</span>
+        </button>
+      </div>
     </section>
   </main>
-  <div id="toast" role="status"></div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
   <div class="modal hidden" id="promotion"><section><h2>Choose a piece</h2><div id="promos"></div></section></div>
-  <div class="modal hidden" id="result"><section><h2 id="result-title"></h2><p id="result-note"></p><button id="again">Play again</button></section></div>
-  <!-- Retained engine status hooks; never shown in the game UI. -->
-  <div class="hidden" aria-hidden="true"><span id="status"></span><span id="engine-status"></span><span id="count"></span><span id="eval"></span><span id="chance"></span><span id="depth"></span><span id="best"></span><span id="pv"></span><span id="reply"></span><span id="why"></span><span id="threat"></span><i id="bar"></i><div id="list"></div><span id="clocks"></span><button id="take"></button></div>
+  <div class="modal hidden" id="result"><section><h2 id="result-title"></h2><p id="result-note"></p><button id="again" type="button">Play again</button></section></div>
+  <div class="hidden" aria-hidden="true"><span id="status"></span><span id="engine-status"></span><span id="count"></span><span id="eval"></span><span id="chance"></span><span id="depth"></span><span id="best"></span><span id="pv"></span><span id="reply"></span><span id="why"></span><span id="threat"></span><i id="bar"></i><div id="list"></div><span id="clocks"></span><button id="take" type="button"></button></div>
+  <script type="module" src="./js/pwa.mjs"></script>
+  <script type="module" src="./js/audio.mjs"></script>
 </body>
 </html>

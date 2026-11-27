@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="150" viewBox="0 0 740 150" role="img" aria-labelledby="title desc">
+  <title id="title">Solve My Ego</title>
+  <desc id="desc">A crowned white chess knight inside a golden ring, with Solve My Ego wordmark.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7c96a"/><stop offset="1" stop-color="#bd7620"/></linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9d4cc"/></linearGradient>
+  </defs>
+  <g transform="translate(5 8)">
+    <path d="M75 5a65 65 0 1 0 53 103" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M17 76a58 58 0 0 1 90-48" fill="none" stroke="#f1bb57" stroke-width="2" opacity=".8"/>
+    <path d="m45 29 10-17 13 13 12-19 12 19 14-13 6 22-18-6-10 8-17-1-11 5z" fill="url(#gold)" stroke="#21150b" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="55" cy="12" r="3" fill="#fff1c8"/><circle cx="80" cy="6" r="3" fill="#fff1c8"/><circle cx="106" cy="12" r="3" fill="#fff1c8"/>
+    <path d="M45 115c-5-7-8-17-8-29 0-19 8-32 19-43l14-10 17 4 14 12 6 12 15 11-2 9-21 1-10-10-1 22 17 10 5 11z" fill="url(#ivory)" stroke="#17110c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M63 48c7 3 12 8 15 15l-8 9-11-3-7-12z" fill="#17110c"/>
+    <circle cx="89" cy="56" r="3.5" fill="#17110c"/>
+    <path d="M44 107h69l10 13H34zM28 123h103v10H28z" fill="url(#gold)" stroke="#21150b" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <path d="M158 22v106" stroke="#f4f0e9" stroke-width="2" opacity=".8"/>
+  <text x="190" y="91" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="61" font-weight="700" letter-spacing="-2">Solve My <tspan fill="url(#gold)">Ego</tspan></text>
+</svg>
